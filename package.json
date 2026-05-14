@@ -11,8 +11,8 @@
     "build:frontend": "npm --prefix frontend run build",
     "build": "npm run build:frontend",
     "postinstall": "npm run build:frontend",
-    "start": "npm --prefix backend start",
-    "dev:backend": "npm --prefix backend start",
+    "start": "node server.js",
+    "dev:backend": "node server.js",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev": "npm run dev:backend & npm run dev:frontend"
   },
