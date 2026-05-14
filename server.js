@@ -13,6 +13,8 @@ const repoRoot = path.resolve(__dirname, '..')
 const frontendDistDir = path.join(__dirname, 'dist')
 const uploadsDir = process.env.APP_UPLOADS_DIR || path.join(repoRoot, 'uploads')
 const dataDir = process.env.APP_DATA_DIR || path.join(repoRoot, 'data')
+const localDbPath = path.join(repoRoot, 'frontend', 'lib', 'local-db.ts')
+const runtimePathsPath = path.join(repoRoot, 'frontend', 'lib', 'runtime-paths.ts')
 
 process.env.APP_ROOT_DIR = process.env.APP_ROOT_DIR || repoRoot
 process.env.APP_DATA_DIR = dataDir
@@ -33,9 +35,9 @@ const {
   updateWebtoonEpisodeInProject,
   updateWebtoonProjectMeta,
   updateWebtoonProjectSection,
-} = require('../frontend/lib/local-db.ts')
+} = require(localDbPath)
 
-const { getUploadsDir } = require('../frontend/lib/runtime-paths.ts')
+const { getUploadsDir } = require(runtimePathsPath)
 
 const app = express()
 const upload = multer({ storage: multer.memoryStorage() })
